@@ -12,15 +12,15 @@ A new flutter plugin project.
   s.license          = { :file => '../LICENSE' }
   s.author           = { 'CloudWebRTC' => 'duanweiwei1982@gmail.com' }
   s.source           = { :path => '.' }
-  s.source_files = 'Classes/**/*'
-  s.public_header_files = 'Classes/**/*.h'
+  s.source_files = 'Classes/**/*', '../common/darwin/Classes/**/*'
+  s.public_header_files = 'Classes/**/*.h', '../common/darwin/Classes/**/*.h'
   s.dependency 'Flutter'
   s.dependency 'WebRTC-SDK', '137.7151.04'
   s.ios.deployment_target = '13.0'
   s.static_framework = true
   s.pod_target_xcconfig = {
     'CLANG_CXX_LANGUAGE_STANDARD' => 'c++14',
-    'USER_HEADER_SEARCH_PATHS' => 'Classes/**/*.h'
+    'USER_HEADER_SEARCH_PATHS' => 'Classes/**/*.h ../common/darwin/Classes/**/*.h'
   }
   s.libraries = 'c++'
 end

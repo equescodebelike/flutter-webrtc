@@ -52,8 +52,7 @@ class ExternalVideoSource {
 class ExternalVideoTrack extends MediaStreamTrackNative {
   final ExternalVideoSource source;
 
-  ExternalVideoTrack(this.source)
-      : super(source.trackId, source.trackId, 'video', true, '');
+  ExternalVideoTrack(this.source) : super(source.trackId, source.trackId, 'video', true, '');
 
   @override
   Future<void> dispose() async {
@@ -61,4 +60,3 @@ class ExternalVideoTrack extends MediaStreamTrackNative {
     await super.dispose();
   }
 }
-

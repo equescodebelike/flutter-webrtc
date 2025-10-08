@@ -12,7 +12,8 @@ A new flutter plugin project.
   s.license          = { :file => '../LICENSE' }
   s.author           = { 'CloudWebRTC' => 'duanweiwei1982@gmail.com' }
   s.source           = { :path => '.' }
-  s.source_files     = ['Classes/**/*']
+  s.source_files     = ['Classes/**/*', '../common/darwin/Classes/**/*']
+  s.public_header_files = ['Classes/**/*.h', '../common/darwin/Classes/**/*.h']
 
   s.dependency 'FlutterMacOS'
   s.dependency 'WebRTC-SDK', '137.7151.04'
