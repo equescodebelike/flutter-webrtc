@@ -1,5 +1,6 @@
 #import <Foundation/Foundation.h>
 #import "FlutterWebRTCPlugin.h"
+#import "FlutterRTCExternalVideoSource.h"
 
 @interface RTCMediaStreamTrack (Flutter)
 @property(nonatomic, strong, nonnull) id settings;
@@ -20,4 +21,14 @@
 - (void)selectAudioInput:(nonnull NSString*)deviceId result:(nullable FlutterResult)result;
 
 - (void)selectAudioOutput:(nonnull NSString*)deviceId result:(nullable FlutterResult)result;
+
+// External video source methods
+- (void)createExternalVideoSource:(nonnull NSDictionary*)constraints
+                           result:(nonnull FlutterResult)result;
+
+- (void)disposeExternalVideoSource:(nonnull NSDictionary*)arguments
+                            result:(nonnull FlutterResult)result;
+
+- (nullable FlutterRTCExternalVideoSource*)getExternalVideoSource:(NSInteger)sourceId;
+
 @end

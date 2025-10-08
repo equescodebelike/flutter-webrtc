@@ -7,6 +7,7 @@
 #import <Foundation/Foundation.h>
 #import <WebRTC/WebRTC.h>
 #import "LocalTrack.h"
+#import "FlutterRTCExternalVideoSource.h"
 
 @class FlutterRTCVideoRenderer;
 @class FlutterRTCFrameCapturer;
@@ -39,6 +40,7 @@ typedef void (^CapturerStopHandler)(CompletionHandler _Nonnull handler);
 @property(nonatomic, strong)
     NSMutableDictionary<NSNumber*, FlutterRTCVideoRenderer*>* _Nullable renders;
 @property(nonatomic, strong) NSMutableDictionary<NSNumber*, FlutterRTCMediaRecorder*>* _Nonnull recorders;
+@property(nonatomic, strong) NSMutableDictionary<NSNumber*, FlutterRTCExternalVideoSource*>* _Nullable externalVideoSources;
 @property(nonatomic, strong)
     NSMutableDictionary<NSString*, CapturerStopHandler>* _Nullable videoCapturerStopHandlers;
 

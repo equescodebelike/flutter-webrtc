@@ -987,4 +987,76 @@ typedef void (^NavigatorUserMediaSuccessCallback)(RTCMediaStream* mediaStream);
   return fmin(maxSupportedFramerate, targetFps);
 }
 
+#pragma mark - External Video Source
+
+- (void)createExternalVideoSource:(NSDictionary *)constraints
+                           result:(FlutterResult)result {
+    NSString *trackId = constraints[@"trackId"];
+    if (!trackId || trackId.length == 0) {
+        result([FlutterError errorWithCode:@"INVALID_TRACK_ID"
+                                   message:@"trackId is required"
+                                   details:nil]);
+        return;
+    }
+    
+    // Generate unique source ID
+    static NSInteger nextSourceId = 1;
+    NSInteger sourceId = nextSourceId++;
+    
+    // Create external video source
+    FlutterRTCExternalVideoSource *source = [[FlutterRTCExternalVideoSource alloc]
+        initWithFactory:self.peerConnectionFactory
+               sourceId:sourceId
+                trackId:trackId];
+    
+    // Store source
+    self.externalVideoSources[@(sourceId)] = source;
+    
+    // Store track for later retrieval (same as getUserMedia tracks)
+    LocalVideoTrack *localVideoTrack = [[LocalVideoTrack alloc] initWithTrack:source.videoTrack];
+    [self.localTracks setObject:localVideoTrack forKey:trackId];
+    
+    NSLog(@"External video source created: sourceId=%ld, trackId=%@", 
+          (long)sourceId, trackId);
+    
+    result(@{
+        @"sourceId": @(sourceId),
+        @"trackId": trackId,
+    });
+}
+
+- (void)disposeExternalVideoSource:(NSDictionary *)arguments
+                            result:(FlutterResult)result {
+    NSNumber *sourceIdNumber = arguments[@"sourceId"];
+    if (!sourceIdNumber) {
+        result([FlutterError errorWithCode:@"MISSING_SOURCE_ID"
+                                   message:@"sourceId is required"
+                                   details:nil]);
+        return;
+    }
+    
+    FlutterRTCExternalVideoSource *source = self.externalVideoSources[sourceIdNumber];
+    if (!source) {
+        result([FlutterError errorWithCode:@"SOURCE_NOT_FOUND"
+                                   message:@"External video source not found"
+                                   details:nil]);
+        return;
+    }
+    
+    // Remove track
+    [self.localTracks removeObjectForKey:source.trackId];
+    
+    // Dispose and remove source
+    [source dispose];
+    [self.externalVideoSources removeObjectForKey:sourceIdNumber];
+    
+    NSLog(@"External video source disposed: %ld", [sourceIdNumber integerValue]);
+    
+    result(@{@"success": @YES});
+}
+
+- (FlutterRTCExternalVideoSource *)getExternalVideoSource:(NSInteger)sourceId {
+    return self.externalVideoSources[@(sourceId)];
+}
+
 @end
